@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c8a5f5f4c0758f5dcacfde887b01712e3839cecaf5c91074613ab2b13275920a",
-      "source": {
-        "revision": "34053ffc9bd092cdf1dae774b7c4c2d0ba8f4be0",
-        "path": "README.md",
-        "sha256": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 47, the final sentence of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
-        "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first."
-      },
       "reading": {
         "en": {
           "statement": "Can the player who aims to prolong the game guarantee nearly $n/2$ moves? For every real $\\varepsilon>0$, is it true that $L(n)\\ge (1-\\varepsilon)n/2$ for all sufficiently large integers $n$?",
@@ -35,7 +23,43 @@
           "title": "原始集饱和博弈的近半下界猜想",
           "value": "该猜想给出了一个明确的渐近界，用来衡量双方最优对弈时的步数能否接近原始集的最大规模。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 等于 2 时恰好一步。n 小于 2 不影响自然数尾部。ε 等于 0 不在范围，ε 大于等于 1 时下界非正。未选池仍有数也可终局。",
+        "correspondence": {
+          "conclusion": "目标断言每个 ε > 0 都有一段自然数尾部，在这段尾部 L(n) 逐点大于等于 (1−ε)n/2。外部固定声明证明该命题的否定。",
+          "correspondence": "对递归剩余步数作归纳，目标里的两个 Finset 与外部 GamePos 的两字段逐项对应。开局、终局、合法后继及双方取极值一致。绑定同一 L(n) 后，目标的外层量词和实数下界与已定位否证正好相反。",
+          "definitions": "共享空集加上闭区间候选池构成开局。整除反链、未选数的合法过滤、双方轮换和最大最小回推共同定义 L(n)。",
+          "hypotheses": "题面取整数 n ≥ 2，数学目标取任意正实数 ε。Lean 对自然数取尾部，阈值可选为至少 2。",
+          "reviewer": "site-review-l4SYW1wBaEOze2IdyH-GPZnqK1aGeKlpZtZuT_bvICc",
+          "scope": "本站条目精确收录延长方先手的近半猜想。原文末句的正比例弱式、缩短方先手和目录的一般最优步数问题各有独立范围。",
+          "source_statement": "Paul Erdős 于 1992 年发表的印本第 47 页末句提出延长方能保证近半步数。中文和英文题面给出公开讨论所用的延长方先手约定。"
+        },
+        "dependencies": "仅用固定目标导入的 Mathlib 所提供的有限集、闭区间、自然数递归、实数与尾部滤子。上游命名声明用于数学对照，目标把博弈定义内联。",
+        "domains": "候选是从 2 到 n 的整数，形式化为自然数。每局的公共已选和未选池是自然数有限集。总步数为自然数，误差与下界比较在实数上。",
+        "evidence": {
+          "audit_sha256": "cfd808a85508807720d6c60f99eb4dc373ee15b707d82fff4200e800ed51d156",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e9957c6a5ec83310d0c6bd54fe511ac52c714eac373afca97b36b00c9c4a937"
+        },
+        "nonvacuity": "n 至少为 2 时开局至少可选 2，有限池保证终局。任意阈值之后存在 48 的倍数，固定 ε 为 1/48 时的严格差额提供全称猜想的有效否证。",
+        "preparer": "site-publication-34053ffc9bd092cdf1dae774b7c4c2d0ba8f4be0",
+        "reviewer": "site-review-l4SYW1wBaEOze2IdyH-GPZnqK1aGeKlpZtZuT_bvICc",
+        "source_sha256": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958",
+        "target_digest": "c8a5f5f4c0758f5dcacfde887b01712e3839cecaf5c91074613ab2b13275920a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 47, the final sentence of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first.",
+        "revision": "34053ffc9bd092cdf1dae774b7c4c2d0ba8f4be0",
+        "sha256": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958"
+      },
+      "state": "ready",
+      "target_digest": "c8a5f5f4c0758f5dcacfde887b01712e3839cecaf5c91074613ab2b13275920a"
     }
   }
 }
