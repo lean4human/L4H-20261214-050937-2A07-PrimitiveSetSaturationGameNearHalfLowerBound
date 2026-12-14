@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer. Starting with an empty shared set, the two players alternate, each adding one previously unchosen integer from $\\{2,3,\\ldots,n\\}$.",
+      "id": "initial-position",
+      "lean_fragment": "let gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After each move, no chosen integer may divide any other chosen integer.",
+      "id": "primitive-set",
+      "lean_fragment": "let isPrimitive (n : ℕ) (claimed : Finset ℕ) : Prop :=\n  claimed ⊆ Finset.Icc 2 n ∧\n    ∀ a ∈ claimed, ∀ b ∈ claimed, a ≠ b → ¬ a ∣ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两人从同一个空集开始，轮流从 $\\{2,3,\\ldots,n\\}$ 中选一个尚未选过的整数加入该集合。",
+      "id": "legal-moves",
+      "lean_fragment": "let legalMoves (n : ℕ) (claimed pool : Finset ℕ) : Finset ℕ :=\n  open scoped Classical in\n  pool.filter fun x => isPrimitive n (insert x claimed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The game ends when no legal move remains.",
+      "id": "termination",
+      "lean_fragment": "if h : moves.Nonempty then\n        let hvalues : values.Nonempty := h.image value\n        if turn then values.max' hvalues else values.min' hvalues\n      else\n        claimed.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一方要使总步数尽可能多，另一方要使总步数尽可能少。这里采用延长方先手的约定，记双方都采取最优策略时的总步数为 $L(n)$。",
+      "id": "optimal-play",
+      "lean_fragment": "let value := fun x => next (!turn) (insert x claimed) (pool.erase x)\n      let values := moves.image value\n      if h : moves.Nonempty then\n        let hvalues : values.Nonempty := h.image value\n        if turn then values.max' hvalues else values.min' hvalues",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意实数 $\\varepsilon>0$，是否对所有充分大的整数 $n$ 都有 $L(n)\\ge (1-\\varepsilon)n/2$？",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  Filter.Eventually (fun n : ℕ => (gameLength n : ℝ) ≥ (1 - ε) * (n : ℝ) / 2) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, is it true that $L(n)\\ge (1-\\varepsilon)n/2$ for all sufficiently large integers $n$?",
+      "id": "real-lower-bound",
+      "lean_fragment": "(gameLength n : ℝ) ≥ (1 - ε) * (n : ℝ) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34053ffc9bd092cdf1dae774b7c4c2d0ba8f4be0",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the finite game and the near-half claim as a closed Lean proposition so that a proof or a disproof can be checked against the same game value.",
+      "credit": "Paul Erdős posed the near-half conjecture. The game uses the Prolonger-first convention stated by Nat Sothanaphan and adopted by Formal Conjectures. Ilia Pauzner completed the formal disproof for optimal play, using Pommeret’s formalization of old-bielefelder’s odd-center strategy bound.",
+      "motivation": "The conjecture asks how close optimal play can come to the largest size of a primitive set in the same interval.",
+      "statement": "Can the player who aims to prolong the game guarantee nearly $n/2$ moves? For every real $\\varepsilon>0$, is it true that $L(n)\\ge (1-\\varepsilon)n/2$ for all sufficiently large integers $n$?",
+      "title": "The Near-Half Lower Bound Conjecture for the Primitive Set Saturation Game"
+    },
+    "zh": {
+      "contribution": "冻结目标用一个闭合 Lean 命题表示有限博弈和近半下界，让证明和否证都可按同一个博弈值核验。",
+      "credit": "Paul Erdős 提出近半下界猜想。Nat Sothanaphan 在讨论中明确延长方先手，Formal Conjectures 沿用该约定。Ilia Pauzner 完成对最优对弈近半下界的形式化否证，使用了 Pommeret 对 old-bielefelder 奇中心策略上界的形式化。",
+      "motivation": "原始集的最大规模为最优对弈提供了一个参照。这个猜想问延长方能否把总步数保证到接近该规模。",
+      "statement": "延长方能否保证接近 $n/2$ 的步数？对任意实数 $\\varepsilon>0$，是否对所有充分大的整数 $n$ 都有 $L(n)\\ge (1-\\varepsilon)n/2$？",
+      "title": "原始集饱和博弈的近半下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-050937-2A07-PrimitiveSetSaturationGameNearHalfLowerBound",
+  "review_scope": {
+    "boundary_cases": "n 等于 2 时恰好一步。n 小于 2 不影响自然数尾部。ε 等于 0 不在范围，ε 大于等于 1 时下界非正。未选池仍有数也可终局。",
+    "correspondence": {
+      "conclusion": "目标断言每个 ε > 0 都有一段自然数尾部，在这段尾部 L(n) 逐点大于等于 (1−ε)n/2。外部固定声明证明该命题的否定。",
+      "correspondence": "对递归剩余步数作归纳，目标里的两个 Finset 与外部 GamePos 的两字段逐项对应。开局、终局、合法后继及双方取极值一致。绑定同一 L(n) 后，目标的外层量词和实数下界与已定位否证正好相反。",
+      "definitions": "共享空集加上闭区间候选池构成开局。整除反链、未选数的合法过滤、双方轮换和最大最小回推共同定义 L(n)。",
+      "hypotheses": "题面取整数 n ≥ 2，数学目标取任意正实数 ε。Lean 对自然数取尾部，阈值可选为至少 2。",
+      "reviewer": "site-review-l4SYW1wBaEOze2IdyH-GPZnqK1aGeKlpZtZuT_bvICc",
+      "scope": "本站条目精确收录延长方先手的近半猜想。原文末句的正比例弱式、缩短方先手和目录的一般最优步数问题各有独立范围。",
+      "source_statement": "Paul Erdős 于 1992 年发表的印本第 47 页末句提出延长方能保证近半步数。中文和英文题面给出公开讨论所用的延长方先手约定。"
+    },
+    "dependencies": "仅用固定目标导入的 Mathlib 所提供的有限集、闭区间、自然数递归、实数与尾部滤子。上游命名声明用于数学对照，目标把博弈定义内联。",
+    "domains": "候选是从 2 到 n 的整数，形式化为自然数。每局的公共已选和未选池是自然数有限集。总步数为自然数，误差与下界比较在实数上。",
+    "nonvacuity": "n 至少为 2 时开局至少可选 2，有限池保证终局。任意阈值之后存在 48 的倍数，固定 ε 为 1/48 时的严格差额提供全称猜想的有效否证。",
+    "preparer": "site-publication-34053ffc9bd092cdf1dae774b7c4c2d0ba8f4be0",
+    "reviewer": "site-review-l4SYW1wBaEOze2IdyH-GPZnqK1aGeKlpZtZuT_bvICc",
+    "source_sha256": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958",
+    "target_digest": "c8a5f5f4c0758f5dcacfde887b01712e3839cecaf5c91074613ab2b13275920a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 47, the final sentence of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first.",
+    "revision": "34053ffc9bd092cdf1dae774b7c4c2d0ba8f4be0",
+    "sha256": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958"
+  },
+  "source_digest": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958",
+  "sources": {
+    "README.md": {
+      "sha256": "872b36be04537120453bd45f0d3bfac96256b860b1503345893cee3608386958"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet isPrimitive (n : ℕ) (claimed : Finset ℕ) : Prop :=\n  claimed ⊆ Finset.Icc 2 n ∧\n    ∀ a ∈ claimed, ∀ b ∈ claimed, a ≠ b → ¬ a ∣ b\nlet legalMoves (n : ℕ) (claimed pool : Finset ℕ) : Finset ℕ :=\n  open scoped Classical in\n  pool.filter fun x => isPrimitive n (insert x claimed)\nlet gameValueAux (n : ℕ) : ℕ → Bool → Finset ℕ → Finset ℕ → ℕ :=\n  Nat.rec (motive := fun _ => Bool → Finset ℕ → Finset ℕ → ℕ)\n    (fun _ claimed _ => claimed.card)\n    (fun _ next turn claimed pool =>\n      let moves := legalMoves n claimed pool\n      let value := fun x => next (!turn) (insert x claimed) (pool.erase x)\n      let values := moves.image value\n      if h : moves.Nonempty then\n        let hvalues : values.Nonempty := h.image value\n        if turn then values.max' hvalues else values.min' hvalues\n      else\n        claimed.card)\nlet gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool\n∀ ε : ℝ, 0 < ε →\n  Filter.Eventually (fun n : ℕ => (gameLength n : ℝ) ≥ (1 - ε) * (n : ℝ) / 2) Filter.atTop\n\n)\n",
+    "state": "preparing",
+    "target_digest": "c8a5f5f4c0758f5dcacfde887b01712e3839cecaf5c91074613ab2b13275920a"
+  },
+  "target_id": "proposition"
+}
