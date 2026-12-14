@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-050937-2A07-PrimitiveSetSaturationGameNearHalfLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c8a5f5f4c0758f5dcacfde887b01712e3839cecaf5c91074613ab2b13275920a",
+      "source": {
+        "revision": "f8685a997dcf8f2646c95dfc761aadcd72de947d",
+        "path": "README.md",
+        "sha256": "5c375e7e51422b2c5aa39cbcb816789c636c047bd764985304f9af78fa52c4fe",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 47, the final sentence of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
+        "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the player who aims to prolong the game guarantee nearly $n/2$ moves? For every real $\\varepsilon>0$, is it true that $L(n)\\ge (1-\\varepsilon)n/2$ for all sufficiently large integers $n$?",
+          "title": "The Near-Half Lower Bound Conjecture for the Primitive Set Saturation Game",
+          "value": "The conjecture specifies a benchmark for how close optimal play comes to the largest possible primitive sets."
+        },
+        "zh": {
+          "statement": "延长方能否保证接近 $n/2$ 的步数？对任意实数 $\\varepsilon>0$，是否对所有充分大的整数 $n$ 都有 $L(n)\\ge (1-\\varepsilon)n/2$？",
+          "title": "原始集饱和博弈的近半下界猜想",
+          "value": "该猜想给出了一个明确的渐近界，用来衡量双方最优对弈时的步数能否接近原始集的最大规模。"
+        }
+      }
+    }
+  }
 }
